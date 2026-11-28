@@ -9,11 +9,11 @@
 
 # A homelab built around everyday life
 
-My personal environment for exploring **systems integration, automation, self-hosting, and thoughtful interface design**. The goal is a home and personal computing system that reduces effort, makes information easier to use, and stays understandable.
+A personal environment for **systems integration, automation, self-hosting, and interface design**. The project brings household controls and specialized services into a consistent desktop and mobile experience.
 
 Home Assistant is the hub. Around it are connected devices, specialized services, a local Obsidian knowledge system, and ongoing experiments. **Vera is the in-development local AI assistant envisioned to complement this environment**, with curated knowledge access and human approval for consequential actions.
 
-This repository is a **public documentation showcase**, not a deployable copy of my private environment. It explains the work and its design decisions without publishing live configuration, personal records, network details, or camera imagery.
+This **public case study** explains the system's capabilities, responsibilities, and design tradeoffs. Implementation source and operational records are maintained privately.
 
 ## Explore the work
 
@@ -45,21 +45,20 @@ flowchart TD
 
 The diagram summarizes responsibilities, not network topology. Obsidian shortcuts open selected notes; they do not give Home Assistant general access to the vault. The backup is a separate workflow.
 
-## Engineering questions I care about
+## Design decisions
 
-- How should services share information without turning one application into a universal database?
-- How can automation remain predictable when people also use manual controls?
-- How can a dashboard feel consistent across devices without showing everything at once?
-- How do prototypes become dependable services through validation, persistence checks, and recovery planning?
-- How could AI propose useful actions while trusted software validates and executes them?
+- **Separate responsibilities.** Home Assistant coordinates devices and dashboards. Specialized services own their records, and Obsidian holds personal knowledge.
+- **Keep controls predictable.** Scheduled actions and presence detection need to work alongside manual overrides.
+- **Design for daily use.** Desktop and mobile share useful controls while showing different amounts of information.
+- **Verify recovery.** Backup creation, restore testing, service availability, and deployment status are separate checks.
 
-My approach favors **clear boundaries, practical controls, small changes, and evidence over assumptions**. Local-first is a preference, not a claim that every integration works offline; several features depend on external services.
+The [architecture](docs/architecture.md) and [feature tour](docs/features.md) explain the boundaries and the evidence behind the documented work.
 
 ## Vera: the next assistance layer
 
-Vera's intended role is to help retrieve information, prepare administrative work, support planning, and eventually interact with Home Assistant. It is **not yet a fully integrated local assistant**, and dedicated inference hardware has not been built or finalized.
+Vera is my evolving personal AI assistant project. The long-term direction includes information retrieval, administrative preparation, planning, and scoped Home Assistant interaction. Integration and deployment status belong to the project's current implementation records.
 
-An existing Codex worker and Home Assistant MCP integration are separate tooling. Their presence does not mean Vera is deployed, has unrestricted access, or can act autonomously across the system.
+The case study treats AI-assisted workflows and home automation as distinct responsibilities, with human review for consequential actions.
 
 **[Current boundaries and future work →](docs/roadmap.md)**
 
